@@ -12,6 +12,36 @@ import {
   ZoomControl,
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+
+// Patch Leaflet Map lifecycle for React 19 <Activity> (Cache Components) & react-leaflet v5:
+// Prevents MapContainer's useEffect cleanup from destroying _controlCorners ("bottomright")
+// while preserving the Map instance across client-side route transitions.
+if (typeof window !== "undefined") {
+  const proto = L.Map.prototype as unknown as {
+    _initContainer: (id: HTMLElement | string) => void;
+    _patchedForReact19?: boolean;
+    remove: () => L.Map;
+  };
+
+  if (!proto._patchedForReact19) {
+    const origInitContainer = proto._initContainer;
+    proto._initContainer = function (id: HTMLElement | string) {
+      const el =
+        typeof id === "string" ? document.getElementById(id) : (id as HTMLElement);
+      if (el && "_leaflet_id" in el) {
+        delete (el as { _leaflet_id?: number })._leaflet_id;
+        el.innerHTML = "";
+      }
+      return origInitContainer.call(this, id);
+    };
+
+    proto.remove = function () {
+      return this as unknown as L.Map;
+    };
+
+    proto._patchedForReact19 = true;
+  }
+}
 import {
   CheckCircle2,
   Circle,
@@ -152,6 +182,16 @@ function MapInteractionController({
   const setLastClickedCoords = useMapStore(
     (state) => state.setLastClickedCoords
   );
+
+  // Prevent react-leaflet's MapContainer useEffect cleanup from destroying
+  // the Leaflet map instance when Next.js 16 <Activity> hides/unhides the route.
+  useEffect(() => {
+    map.remove = () => map;
+    const timer = setTimeout(() => {
+      map.invalidateSize();
+    }, 50);
+    return () => clearTimeout(timer);
+  }, [map]);
 
   useMapEvents({
     click(e) {
