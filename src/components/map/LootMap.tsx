@@ -12,6 +12,24 @@ import {
   ZoomControl,
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import {
+  CheckCircle2,
+  Circle,
+  Copy,
+  Check,
+  MapPin,
+  Sparkles,
+  DollarSign,
+} from "lucide-react";
+import {
+  CATEGORY_METADATA,
+  LOOT_LOCATIONS,
+  MAP_BOUNDS,
+  getLocationById,
+  type LocationCategory,
+  type LootLocation,
+} from "@/data/locations";
+import { useMapStore } from "@/store/useMapStore";
 
 // Patch Leaflet Map lifecycle for React 19 <Activity> (Cache Components) & react-leaflet v5:
 // Prevents MapContainer's useEffect cleanup from destroying _controlCorners ("bottomright")
@@ -42,24 +60,6 @@ if (typeof window !== "undefined") {
     proto._patchedForReact19 = true;
   }
 }
-import {
-  CheckCircle2,
-  Circle,
-  Copy,
-  Check,
-  MapPin,
-  Sparkles,
-  DollarSign,
-} from "lucide-react";
-import {
-  CATEGORY_METADATA,
-  LOOT_LOCATIONS,
-  MAP_BOUNDS,
-  getLocationById,
-  type LocationCategory,
-  type LootLocation,
-} from "@/data/locations";
-import { useMapStore } from "@/store/useMapStore";
 
 const emptySubscribe = () => () => {};
 
