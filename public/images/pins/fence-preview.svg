@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12151e" />
+      <stop offset="50%" stop-color="#1d132b" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#a855f7" stroke-width="0.6" stroke-opacity="0.14" />
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)" />
+  <rect width="640" height="360" fill="url(#grid)" />
+  <circle cx="320" cy="180" r="160" fill="url(#glow)" />
+  <g stroke="#a855f7" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+    <rect x="24" y="24" width="592" height="312" rx="12" stroke-dasharray="8 6" />
+  </g>
+  <g transform="translate(272, 115)" fill="none" stroke="#c084fc" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 110s42-21 42-52V21L48 6 6 21v37c0 31 42 52 42 52z" fill="#a855f7" fill-opacity="0.15" />
+    <polyline points="32 58 44 70 66 46" stroke="#e9d5ff" stroke-width="4" />
+  </g>
+  <text x="42" y="54" fill="#c084fc" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="2">BLACK MARKET // FENCE &amp; SAFEHOUSE</text>
+  <text x="42" y="318" fill="#a1a1aa" font-family="monospace" font-size="11" letter-spacing="1.5">CLEAR WANTED HEAT BEFORE ENTRY • CONTRABAND BUYER</text>
+</svg>

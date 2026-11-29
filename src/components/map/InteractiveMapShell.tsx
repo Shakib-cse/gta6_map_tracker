@@ -42,9 +42,7 @@ function UrlQuerySync() {
       setSelectedPinId(pinParam);
     }
 
-    if (devParam === "true" || devParam === "1") {
-      setDevMode(true);
-    }
+    setDevMode(devParam === "true" || devParam === "1");
   }, [searchParams, setSelectedPinId, setDevMode]);
 
   return null;

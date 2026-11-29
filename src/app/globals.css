@@ -28,42 +28,47 @@ body {
 }
 
 .leonida-dark-popup .leaflet-popup-content-wrapper {
-  background: rgba(24, 24, 27, 0.96) !important;
+  background: #12151e !important;
   color: #f4f4f5 !important;
-  border: 1px solid rgba(63, 63, 70, 0.85) !important;
-  border-radius: 1rem !important;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75),
-    0 0 25px rgba(236, 72, 153, 0.12) !important;
-  backdrop-filter: blur(16px) !important;
-  padding: 2px !important;
+  border: 1px solid rgba(63, 63, 70, 0.75) !important;
+  border-radius: 0.875rem !important;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.82),
+    0 0 24px rgba(236, 72, 153, 0.14) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
 }
 
 .leonida-dark-popup .leaflet-popup-content {
-  margin: 14px !important;
-  line-height: 1.4 !important;
+  margin: 0 !important;
+  line-height: 1.45 !important;
+  width: auto !important;
 }
 
 .leonida-dark-popup .leaflet-popup-tip {
-  background: rgba(24, 24, 27, 0.96) !important;
-  border: 1px solid rgba(63, 63, 70, 0.85) !important;
+  background: #12151e !important;
+  border: 1px solid rgba(63, 63, 70, 0.75) !important;
 }
 
 .leonida-dark-popup .leaflet-popup-close-button {
-  color: #a1a1aa !important;
-  font-size: 18px !important;
-  top: 10px !important;
-  right: 10px !important;
-  width: 24px !important;
-  height: 24px !important;
-  border-radius: 6px !important;
+  color: #e4e4e7 !important;
+  background: rgba(18, 21, 30, 0.82) !important;
+  border: 1px solid rgba(63, 63, 70, 0.7) !important;
+  font-size: 16px !important;
+  top: 8px !important;
+  right: 8px !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 9999px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  z-index: 20 !important;
 }
 
 .leonida-dark-popup .leaflet-popup-close-button:hover {
   color: #ffffff !important;
-  background: rgba(39, 39, 42, 0.9) !important;
+  background: rgba(236, 72, 153, 0.85) !important;
+  border-color: rgba(244, 114, 182, 0.9) !important;
 }
 
 .leaflet-control-zoom {

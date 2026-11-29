@@ -63,21 +63,21 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 focus:outline-none"
+          className="group flex min-w-0 items-center gap-2.5 focus:outline-none"
         >
-          <div className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-pink-500/40 bg-gradient-to-br from-pink-500/20 via-amber-500/15 to-cyan-500/20 shadow-[0_0_15px_rgba(236,72,153,0.25)] transition-transform group-hover:scale-105">
+          <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-pink-500/40 bg-gradient-to-br from-pink-500/20 via-amber-500/15 to-cyan-500/20 shadow-[0_0_15px_rgba(236,72,153,0.25)] transition-transform group-hover:scale-105">
             <Map className="h-4 w-4 text-pink-400" />
           </div>
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <div className="flex items-center gap-1.5">
-              <span className="bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 bg-clip-text text-sm font-black uppercase tracking-wider text-transparent sm:text-base">
+              <span className="truncate bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 bg-clip-text text-sm font-black uppercase tracking-wider text-transparent sm:text-base">
                 Leonida Loot Map
               </span>
               <span className="hidden rounded border border-pink-500/30 bg-pink-500/10 px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-widest text-pink-300 sm:inline-block">
                 GTA 6 Tracker
               </span>
             </div>
-            <span className="text-[10px] font-medium tracking-wide text-zinc-400">
+            <span className="truncate text-[10px] font-medium tracking-wide text-zinc-400">
               Vice City &amp; State of Leonida Interactive Atlas
             </span>
           </div>
@@ -139,8 +139,8 @@ export default function Navbar() {
 
       {/* Mobile Dropdown Drawer */}
       {mobileMenuOpen && (
-        <div className="border-b border-zinc-800 bg-zinc-950/95 px-4 py-3 backdrop-blur-xl lg:hidden">
-          <nav className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+        <div className="relative z-50 border-b border-zinc-800 bg-zinc-950/98 px-4 py-3.5 shadow-2xl backdrop-blur-xl lg:hidden">
+          <nav className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {NAV_LINKS.map((item) => {
               const Icon = item.icon;
               return (
@@ -148,40 +148,42 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-900"
+                  className="flex items-center gap-2.5 rounded-xl border border-zinc-800/60 bg-zinc-900/60 px-3.5 py-2.5 text-xs font-semibold text-zinc-200 active:bg-zinc-800"
                 >
-                  <Icon className="h-4 w-4 text-pink-400" />
+                  <Icon className="h-4 w-4 shrink-0 text-pink-400" />
                   <span>{item.label}</span>
                 </Link>
               );
             })}
           </nav>
-          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-zinc-800/80 pt-3 text-xs text-zinc-400">
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-zinc-800/80 pt-3 text-xs text-zinc-300">
             <Link
               href="/about"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-md bg-zinc-900 px-2.5 py-1 hover:text-white"
+              className="flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 font-medium hover:text-white"
             >
-              About
+              <Info className="h-3.5 w-3.5 text-cyan-400" />
+              <span>About</span>
             </Link>
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-md bg-zinc-900 px-2.5 py-1 hover:text-white"
+              className="flex items-center gap-1.5 rounded-lg border border-pink-500/30 bg-pink-500/10 px-3 py-1.5 font-semibold text-pink-300 hover:text-white"
             >
-              Contact
+              <Mail className="h-3.5 w-3.5" />
+              <span>Contact</span>
             </Link>
             <Link
               href="/privacy-policy"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-md bg-zinc-900 px-2.5 py-1 hover:text-white"
+              className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 hover:text-white"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms"
               onClick={() => setMobileMenuOpen(false)}
-              className="rounded-md bg-zinc-900 px-2.5 py-1 hover:text-white"
+              className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-1.5 hover:text-white"
             >
               Terms of Service
             </Link>

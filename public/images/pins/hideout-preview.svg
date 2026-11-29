@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12151e" />
+      <stop offset="50%" stop-color="#221217" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ef4444" stroke-width="0.6" stroke-opacity="0.12" />
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)" />
+  <rect width="640" height="360" fill="url(#grid)" />
+  <circle cx="320" cy="180" r="160" fill="url(#glow)" />
+  <g stroke="#ef4444" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+    <rect x="24" y="24" width="592" height="312" rx="12" stroke-dasharray="8 6" />
+  </g>
+  <g transform="translate(320, 175)" fill="none" stroke="#f87171" stroke-width="3.2" stroke-linecap="round">
+    <circle cx="0" cy="0" r="48" fill="#ef4444" fill-opacity="0.12" />
+    <circle cx="0" cy="0" r="24" stroke-dasharray="6 4" />
+    <circle cx="0" cy="0" r="5" fill="#f87171" />
+    <line x1="-68" y1="0" x2="-32" y2="0" />
+    <line x1="32" y1="0" x2="68" y2="0" />
+    <line x1="0" y1="-68" x2="0" y2="-32" />
+    <line x1="0" y1="32" x2="0" y2="68" />
+  </g>
+  <text x="42" y="54" fill="#f87171" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="2">RECON // SYNDICATE HIDEOUT &amp; VAULT</text>
+  <text x="42" y="318" fill="#a1a1aa" font-family="monospace" font-size="11" letter-spacing="1.5">ARMED PERIMETER • DISABLE ALARM BREAKER FIRST</text>
+</svg>

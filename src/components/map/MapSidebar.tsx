@@ -197,7 +197,7 @@ export default function MapSidebar() {
           </div>
         </div>
 
-        {/* Hide Collected & Dev Mode Switches */}
+        {/* Hide Collected Switch (Dev Coord Picker hidden unless ?dev=true is in URL) */}
         <div className="space-y-2 rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3">
           <div className="flex items-center justify-between">
             <label
@@ -225,31 +225,27 @@ export default function MapSidebar() {
             </button>
           </div>
 
-          <div className="flex items-center justify-between border-t border-zinc-800/70 pt-2">
-            <label
-              htmlFor="dev-mode-switch"
-              className="flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-400"
-            >
-              <Terminal className="h-3.5 w-3.5 text-cyan-400" />
-              <span>Dev Coord Picker (?dev=true)</span>
-            </label>
-            <button
-              id="dev-mode-switch"
-              type="button"
-              role="switch"
-              aria-checked={devMode}
-              onClick={() => setDevMode(!devMode)}
-              className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
-                devMode ? "bg-cyan-500" : "bg-zinc-800"
-              }`}
-            >
-              <span
-                className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${
-                  devMode ? "translate-x-4" : "translate-x-0"
-                }`}
-              />
-            </button>
-          </div>
+          {devMode && (
+            <div className="flex items-center justify-between border-t border-zinc-800/70 pt-2">
+              <label
+                htmlFor="dev-mode-switch"
+                className="flex cursor-pointer items-center gap-2 text-xs font-medium text-cyan-300"
+              >
+                <Terminal className="h-3.5 w-3.5 text-cyan-400" />
+                <span>Dev Coord Picker Active (?dev=true)</span>
+              </label>
+              <button
+                id="dev-mode-switch"
+                type="button"
+                role="switch"
+                aria-checked={devMode}
+                onClick={() => setDevMode(false)}
+                className="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-cyan-500 transition-colors"
+              >
+                <span className="pointer-events-none inline-block h-4 w-4 translate-x-4 transform rounded-full bg-white shadow transition-transform" />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Action Buttons Row */}
@@ -450,34 +446,45 @@ export default function MapSidebar() {
         )}
       </button>
 
-      {/* Mobile Floating Bottom Toggle Button */}
-      <div className="fixed bottom-4 left-1/2 z-[1001] -translate-x-1/2 md:hidden">
-        <button
-          type="button"
-          onClick={() => setMobileDrawerOpen(true)}
-          className="flex items-center gap-2 rounded-full border border-pink-500/40 bg-zinc-950/95 px-5 py-2.5 text-xs font-bold text-white shadow-[0_8px_30px_rgba(236,72,153,0.35)] backdrop-blur-xl"
-        >
-          <SlidersHorizontal className="h-4 w-4 text-pink-400" />
-          <span>Loot Filters &amp; Checklist ({filteredLocations.length})</span>
-        </button>
-      </div>
+      {/* Mobile Floating Slide-Over Drawer Toggle Buttons (< 768px) */}
+      <button
+        type="button"
+        onClick={() => setMobileDrawerOpen(true)}
+        aria-label="Open filters and checklist drawer"
+        className="absolute top-24 left-3 z-[1001] flex items-center gap-1.5 rounded-xl border border-pink-500/40 bg-zinc-950/95 px-3 py-2 text-xs font-bold text-white shadow-[0_8px_24px_rgba(0,0,0,0.65)] backdrop-blur-xl md:hidden"
+      >
+        <SlidersHorizontal className="h-4 w-4 text-pink-400" />
+        <span>Filters ({filteredLocations.length})</span>
+      </button>
 
-      {/* Mobile Bottom Sheet / Drawer */}
+      {/* Mobile Toggleable Left Slide-Over Drawer (< 768px) */}
       {isMobileDrawerOpen && (
-        <div className="fixed inset-0 z-[1500] flex flex-col justify-end bg-black/70 backdrop-blur-xs md:hidden">
-          <div className="relative flex h-[82vh] w-full flex-col overflow-hidden rounded-t-3xl border-t border-zinc-800 bg-zinc-900/98 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Loot Filters and Checklist Drawer"
+          className="fixed inset-0 z-[1500] flex md:hidden"
+        >
+          {/* Backdrop */}
+          <div
+            onClick={() => setMobileDrawerOpen(false)}
+            className="fixed inset-0 bg-black/75 backdrop-blur-xs transition-opacity"
+          />
+
+          {/* Slide-Over Panel */}
+          <div className="relative z-10 flex h-full w-[86vw] max-w-sm flex-col overflow-hidden border-r border-zinc-800 bg-zinc-900/98 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-950/80 px-4 py-3.5">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-pink-500" />
-                <span className="text-xs font-bold uppercase tracking-wider text-zinc-200">
-                  Leonida Loot Filters &amp; Checklist
+                <span className="text-xs font-bold uppercase tracking-wider text-zinc-100">
+                  Leonida Filters &amp; Checklist
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(false)}
                 aria-label="Close mobile filter drawer"
-                className="rounded-lg border border-zinc-800 bg-zinc-950 p-1.5 text-zinc-400 hover:text-white"
+                className="rounded-lg border border-zinc-800 bg-zinc-900 p-1.5 text-zinc-400 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>

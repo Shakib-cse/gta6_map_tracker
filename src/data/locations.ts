@@ -18,7 +18,9 @@ export interface LootLocation {
   category: LocationCategory;
   region: LeonidaRegion;
   rewardLabel: string;
+  reward?: string;
   rewardValue: number;
+  image?: string;
   description: string;
   tip: string;
   coords: [number, number]; // [y, x] in L.CRS.Simple [[0, 0], [1000, 1000]]
@@ -145,7 +147,7 @@ export const CATEGORY_LIST: CategoryMeta[] = [
   CATEGORY_METADATA.fence,
 ];
 
-export const LOOT_LOCATIONS: LootLocation[] = [
+const RAW_LOOT_LOCATIONS: LootLocation[] = [
   // ==========================================
   // 1. HIDDEN CASH & DRUG PACKAGES (8 ITEMS)
   // ==========================================
@@ -487,6 +489,19 @@ export const LOOT_LOCATIONS: LootLocation[] = [
     coords: [375, 535],
   },
 ];
+
+const CATEGORY_DEFAULT_IMAGES: Record<LocationCategory, string> = {
+  cash: "/images/pins/cash-preview.svg",
+  hideout: "/images/pins/hideout-preview.svg",
+  car: "/images/pins/car-preview.svg",
+  fence: "/images/pins/fence-preview.svg",
+};
+
+export const LOOT_LOCATIONS: LootLocation[] = RAW_LOOT_LOCATIONS.map((loc) => ({
+  ...loc,
+  reward: loc.reward ?? loc.rewardLabel,
+  image: loc.image ?? CATEGORY_DEFAULT_IMAGES[loc.category],
+}));
 
 export const TOTAL_LOOT_COUNT = LOOT_LOCATIONS.length;
 

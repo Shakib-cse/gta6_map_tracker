@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12151e" />
+      <stop offset="50%" stop-color="#111c2d" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#3b82f6" stroke-width="0.6" stroke-opacity="0.14" />
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)" />
+  <rect width="640" height="360" fill="url(#grid)" />
+  <circle cx="320" cy="180" r="160" fill="url(#glow)" />
+  <g stroke="#3b82f6" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+    <rect x="24" y="24" width="592" height="312" rx="12" stroke-dasharray="8 6" />
+  </g>
+  <g transform="translate(230, 130)" fill="none" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 65 L45 30 L125 30 L155 65 L172 68 A10 10 0 0 1 180 78 L180 95 L10 95 L10 75 A10 10 0 0 1 20 65 Z" fill="#3b82f6" fill-opacity="0.15" />
+    <circle cx="45" cy="95" r="16" fill="#12151e" stroke="#60a5fa" stroke-width="3.5" />
+    <circle cx="142" cy="95" r="16" fill="#12151e" stroke="#60a5fa" stroke-width="3.5" />
+    <line x1="55" y1="62" x2="135" y2="62" stroke-opacity="0.6" />
+  </g>
+  <text x="42" y="54" fill="#60a5fa" font-family="monospace" font-size="13" font-weight="bold" letter-spacing="2">WAINK EXPORT // EXOTIC HYPERCAR TARGET</text>
+  <text x="42" y="318" fill="#a1a1aa" font-family="monospace" font-size="11" letter-spacing="1.5">IMMOBILIZER BYPASS REQUIRED • PRISTINE BONUS</text>
+</svg>

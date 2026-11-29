@@ -16,13 +16,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Leonida Loot Map — GTA 6 Interactive Map & Loot Tracker",
-    template: "%s | Leonida Loot Map (GTA 6 Tracker)",
+    default: "Leonida Loot Map | GTA 6 Interactive Map & Collectible Tracker",
+    template: "%s | Leonida Loot Map | GTA 6 Interactive Map",
   },
   description:
-    "Interactive GTA 6 Leonida & Vice City loot map and collectible tracker. Find all 25 high-value Hidden Cash & Drug Packages, Gang Hideouts, Waink Exotic Cars, and Black Market Fences.",
+    "Interactive GTA 6 Leonida & Vice City loot map and collectible tracker. Find all 25 high-value Hidden Cash & Drug Packages, Gang Hideouts, Waink Exotic Cars, and Black Market Fences with instant localStorage progress sync.",
   keywords: [
     "GTA 6 interactive map",
+    "Leonida loot tracker",
+    "Vice City collectibles",
     "Leonida loot map",
     "GTA 6 Vice City map",
     "GTA 6 hidden cash locations",
@@ -42,8 +44,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
-    siteName: "Leonida Loot Map — GTA 6 Interactive Map & Loot Tracker",
-    title: "Leonida Loot Map — GTA 6 Interactive Map & Loot Tracker",
+    siteName: "Leonida Loot Map | GTA 6 Interactive Map & Collectible Tracker",
+    title: "Leonida Loot Map | GTA 6 Interactive Map & Collectible Tracker",
     description:
       "Track Hidden Cash, Gang Hideout Vaults, Waink Exotic Car Spawns, and Fences across Vice City, Leonida Keys, and Grassrivers with instant localStorage progress sync.",
     images: [
@@ -51,13 +53,13 @@ export const metadata: Metadata = {
         url: "/images/leonida-map.jpg",
         width: 1200,
         height: 630,
-        alt: "Leonida Loot Map — GTA 6 Interactive Map & Loot Tracker",
+        alt: "Leonida Loot Map | GTA 6 Interactive Map & Collectible Tracker",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Leonida Loot Map — GTA 6 Interactive Map & Loot Tracker",
+    title: "Leonida Loot Map | GTA 6 Interactive Map & Collectible Tracker",
     description:
       "Interactive GTA 6 map & checklist for Hidden Cash, Gang Hideouts, Exotic Cars & Fences across the State of Leonida.",
     images: ["/images/leonida-map.jpg"],

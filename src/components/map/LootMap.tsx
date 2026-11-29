@@ -183,10 +183,8 @@ function MapInteractionController({
     (state) => state.setLastClickedCoords
   );
 
-  // Prevent react-leaflet's MapContainer useEffect cleanup from destroying
-  // the Leaflet map instance when Next.js 16 <Activity> hides/unhides the route.
+  // Recalculate Leaflet container dimensions when Next.js 16 <Activity> unhides the route.
   useEffect(() => {
-    map.remove = () => map;
     const timer = setTimeout(() => {
       map.invalidateSize();
     }, 50);
@@ -236,7 +234,9 @@ function MarkerPopupCard({
   onToggleCollected: (id: string) => void;
 }) {
   const [copiedLink, setCopiedLink] = useState(false);
+  const [imgError, setImgError] = useState(false);
   const meta = CATEGORY_METADATA[location.category];
+  const rewardText = location.reward || location.rewardLabel;
 
   const handleCopyDeepLink = async () => {
     try {
@@ -252,98 +252,118 @@ function MarkerPopupCard({
   };
 
   return (
-    <div className="w-72 text-zinc-100 sm:w-80">
-      {/* Top Category & Region Row */}
-      <div className="mb-2 flex items-center justify-between gap-2">
+    <div className="w-[272px] bg-[#12151e] text-zinc-100 sm:w-[312px]">
+      {/* Top 16:9 Aspect-Video Image Container with Reward Badge & Fallback */}
+      <div className="relative aspect-video w-full overflow-hidden border-b border-zinc-800/90 bg-zinc-950">
+        {location.image && !imgError ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={location.image}
+            alt={location.title}
+            loading="lazy"
+            onError={() => setImgError(true)}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#12151e] via-zinc-900 to-zinc-950 p-4 text-center">
+            <MapPin className="h-6 w-6 text-pink-400/80" />
+            <span className="mt-1 font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+              {location.region} • [{location.coords[0]}, {location.coords[1]}]
+            </span>
+          </div>
+        )}
+
+        {/* Dark Gradient Scrim for Badge Readability */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12151e] via-transparent to-black/40" />
+
+        {/* Top-Left Category Badge */}
         <span
-          className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${meta.badgeClasses}`}
+          className={`absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-md backdrop-blur-md ${meta.badgeClasses}`}
         >
           {meta.shortLabel}
         </span>
-        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400">
-          <MapPin className="h-3 w-3 text-pink-400" />
-          {location.region}
-        </span>
+
+        {/* Bottom-Left Reward Badge inside Image Container */}
+        <div className="absolute right-2.5 bottom-2 left-2.5 flex items-center justify-between gap-1.5">
+          <span className="inline-flex items-center gap-1 truncate rounded-lg border border-amber-500/40 bg-zinc-950/90 px-2.5 py-1 text-[11px] font-bold text-amber-300 shadow-lg backdrop-blur-md">
+            <DollarSign className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+            <span className="truncate">{rewardText}</span>
+          </span>
+          <span className="shrink-0 rounded-md border border-emerald-500/30 bg-zinc-950/90 px-2 py-1 font-mono text-[11px] font-black text-emerald-400 shadow-lg backdrop-blur-md">
+            ${location.rewardValue.toLocaleString("en-US")}
+          </span>
+        </div>
       </div>
 
-      {/* Title */}
-      <h3 className="text-sm font-black tracking-tight text-white sm:text-base">
-        {location.title}
-      </h3>
+      {/* Body Content */}
+      <div className="p-3.5">
+        {/* Region Tag + Deep Link Button */}
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900/90 px-2 py-0.5 text-[10px] font-semibold text-zinc-300">
+            <MapPin className="h-3 w-3 text-pink-400" />
+            {location.region}
+          </span>
 
-      {/* Reward Box */}
-      <div className="mt-2 flex items-center justify-between rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2">
-        <div className="flex items-center gap-2">
-          <DollarSign className="h-4 w-4 shrink-0 text-amber-400" />
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-amber-200/70">
-              Estimated Reward
-            </p>
-            <p className="text-xs font-bold text-amber-300">
-              {location.rewardLabel}
-            </p>
-          </div>
+          <button
+            type="button"
+            onClick={handleCopyDeepLink}
+            title={`Copy deep link (/?pin=${location.id})`}
+            className="inline-flex items-center gap-1 rounded-md border border-zinc-800 bg-zinc-900/80 px-2 py-0.5 text-[10px] font-semibold text-zinc-400 transition-colors hover:border-cyan-500/40 hover:text-cyan-300"
+          >
+            {copiedLink ? (
+              <>
+                <Check className="h-3 w-3 text-emerald-400" />
+                <span className="text-emerald-300">Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-3 w-3" />
+                <span>Share Pin</span>
+              </>
+            )}
+          </button>
         </div>
-        <span className="rounded-md bg-zinc-950/80 px-2 py-0.5 font-mono text-xs font-black text-emerald-400">
-          ${location.rewardValue.toLocaleString("en-US")}
-        </span>
-      </div>
 
-      {/* Description */}
-      <p className="mt-2.5 text-xs leading-relaxed text-zinc-300">
-        {location.description}
-      </p>
+        {/* Title */}
+        <h3 className="mt-2 text-sm font-black tracking-tight text-white sm:text-base">
+          {location.title}
+        </h3>
 
-      {/* Tactical Tip */}
-      <div className="mt-2.5 rounded-xl border border-zinc-800 bg-zinc-950/80 p-2.5">
-        <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-cyan-400">
-          <Sparkles className="h-3 w-3" />
-          <span>Tactical Entry Tip</span>
-        </div>
-        <p className="text-[11px] leading-relaxed text-zinc-300">
-          {location.tip}
+        {/* Concise Description */}
+        <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">
+          {location.description}
         </p>
-      </div>
 
-      {/* Coordinates & Deep Link Action Bar */}
-      <div className="mt-3 flex items-center gap-2">
+        {/* Tactical Tip */}
+        <div className="mt-2.5 rounded-xl border border-zinc-800/90 bg-zinc-950/80 p-2.5">
+          <div className="mb-0.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+            <Sparkles className="h-3 w-3" />
+            <span>Tactical Tip</span>
+          </div>
+          <p className="text-[11px] leading-relaxed text-zinc-300">
+            {location.tip}
+          </p>
+        </div>
+
+        {/* Full-Width Interactive Button to Toggle "Mark as Collected" / "✓ Collected" */}
         <button
           type="button"
           onClick={() => onToggleCollected(location.id)}
-          className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition-all ${
+          className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-bold transition-all active:scale-[0.99] ${
             isCollected
               ? "border-emerald-500/50 bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30"
-              : "border-pink-500/40 bg-pink-500/20 text-pink-200 hover:bg-pink-500/30"
+              : "border-pink-500/50 bg-gradient-to-r from-pink-500/25 via-amber-500/20 to-pink-500/25 text-white shadow-[0_0_15px_rgba(236,72,153,0.2)] hover:border-pink-400 hover:bg-pink-500/30"
           }`}
         >
           {isCollected ? (
             <>
               <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-              <span>Collected ✓</span>
+              <span>✓ Collected</span>
             </>
           ) : (
             <>
-              <Circle className="h-4 w-4" />
+              <Circle className="h-4 w-4 text-pink-300" />
               <span>Mark as Collected</span>
-            </>
-          )}
-        </button>
-
-        <button
-          type="button"
-          onClick={handleCopyDeepLink}
-          title={`Copy deep link (/?pin=${location.id})`}
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-2 text-xs font-semibold text-zinc-200 transition-colors hover:border-cyan-500/40 hover:text-cyan-300"
-        >
-          {copiedLink ? (
-            <>
-              <Check className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="text-emerald-300">Copied</span>
-            </>
-          ) : (
-            <>
-              <Copy className="h-3.5 w-3.5" />
-              <span>Copy Link</span>
             </>
           )}
         </button>
